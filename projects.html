@@ -1,0 +1,352 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projects — Branko Petrevski</title>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (saved === 'dark' || (!saved && prefersDark)) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-background': '#F7F7F2',
+        'light-surface': '#FFFFFF',
+        'light-surface-secondary': '#EBEDE6',
+        'light-on-surface': '#19251F',
+        'light-on-surface-secondary': '#536158',
+        'light-primary': '#245C46',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-hover': '#194532',
+        'light-accent': '#D49B48',
+        'light-on-accent': '#19251F',
+        'light-accent-soft': '#F3E8D4',
+        'light-border': '#DCE2DA',
+        'light-success': '#28764D',
+        'light-on-success': '#FFFFFF',
+        'light-focus': '#A66B20',
+        'dark-background': '#111915',
+        'dark-surface': '#1B2720',
+        'dark-surface-secondary': '#26352C',
+        'dark-on-surface': '#F1F4EE',
+        'dark-on-surface-secondary': '#B6C2B9',
+        'dark-primary': '#83B99A',
+        'dark-on-primary': '#111915',
+        'dark-primary-hover': '#A0CFB1',
+        'dark-accent': '#E8B968',
+        'dark-on-accent': '#111915',
+        'dark-accent-soft': '#403522',
+        'dark-border': '#35453B',
+        'dark-success': '#8AC9A2',
+        'dark-on-success': '#111915',
+        'dark-focus': '#F1C879',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        '0': '0px',
+        '1': '4px',
+        '2': '8px',
+        '3': '12px',
+        '4': '16px',
+        '5': '20px',
+        '6': '24px',
+        '8': '32px',
+        '10': '40px',
+        '12': '48px',
+        '16': '64px',
+        '20': '80px',
+        '24': '96px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '70px', letterSpacing: '-1.28px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.64px', fontWeight: '700' }],
+        'headline-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '35px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '26px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '30px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '26px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '21px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.72px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.72px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+        'slow-reveal': '400ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+        'slow-reveal': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease',
+        'surface-enter': 'ease',
+        'surface-exit': 'ease',
+        'slow-reveal': 'ease',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body class="min-h-[1024px] flex flex-col bg-light-background dark:bg-dark-background text-light-on-surface dark:text-dark-on-surface font-body antialiased transition-colors duration-state-change" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Shared Navigation -->
+  <header class="sticky top-0 z-30 bg-light-background dark:bg-dark-background border-b border-light-border dark:border-dark-border">
+    <div class="max-w-[1200px] mx-auto px-6 h-[76px] flex items-center justify-between gap-4">
+      <a href="index.html" class="font-headline text-headline-sm tracking-tight text-light-on-surface dark:text-dark-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus dark:focus-visible:ring-dark-focus rounded-sm">
+        BRANKO PETREVSKI
+      </a>
+
+      <nav aria-label="Primary" class="hidden md:flex items-center gap-8">
+        <a href="index.html" class="font-label text-label-lg text-light-on-surface-secondary dark:text-dark-on-surface-secondary hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change py-1">Home</a>
+        <a href="projects.html" aria-current="page" class="font-label text-label-lg text-light-primary dark:text-dark-primary border-b-2 border-light-primary dark:border-dark-primary py-1">Projects</a>
+        <a href="about.html" class="font-label text-label-lg text-light-on-surface-secondary dark:text-dark-on-surface-secondary hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change py-1">About</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <!-- COMPONENT: button-icon -->
+        <button id="theme-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle color theme" class="inline-flex items-center justify-center w-10 h-10 rounded bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border text-light-on-surface dark:text-dark-on-surface hover:border-light-primary dark:hover:border-dark-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus dark:focus-visible:ring-dark-focus transition-colors duration-state-change">
+          <span id="theme-icon" class="material-symbols-outlined text-body-lg" aria-hidden="true">dark_mode</span>
+        </button>
+
+        <button id="mobile-menu-btn" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border text-light-on-surface dark:text-dark-on-surface">
+          <span class="material-symbols-outlined text-body-lg" aria-hidden="true">menu</span>
+        </button>
+      </div>
+    </div>
+
+    <nav id="mobile-nav" aria-label="Mobile" hidden class="md:hidden border-t border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface px-6 py-4 flex flex-col gap-3">
+      <a href="index.html" class="font-label text-label-lg text-light-on-surface-secondary dark:text-dark-on-surface-secondary py-2">Home</a>
+      <a href="projects.html" aria-current="page" class="font-label text-label-lg text-light-primary dark:text-dark-primary py-2">Projects</a>
+      <a href="about.html" class="font-label text-label-lg text-light-on-surface-secondary dark:text-dark-on-surface-secondary py-2">About</a>
+    </nav>
+  </header>
+
+  <main class="flex-1">
+    <!-- Page Intro -->
+    <section class="max-w-[1200px] mx-auto px-6 pt-12 pb-10 border-b border-light-border dark:border-dark-border">
+      <div class="flex flex-col gap-3 max-w-prose">
+        <span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary uppercase">02 / SELECTED WORK</span>
+        <h1 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface text-balance">
+          Things I&#39;ve built. Problems I&#39;ve explored.
+        </h1>
+        <p class="font-body text-body-lg text-light-on-surface-secondary dark:text-dark-on-surface-secondary text-pretty">
+          A collection of projects, experiments, and ideas developed through learning and collaboration.
+        </p>
+      </div>
+    </section>
+
+    <!-- Project Grid -->
+    <section class="max-w-[1200px] mx-auto px-6 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
+
+        <!-- Project Card 1 -->
+        <!-- COMPONENT: card-action -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="p-6 rounded-md bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border hover:border-light-primary dark:hover:border-dark-primary transition-colors duration-state-change flex flex-col justify-between gap-5 h-full">
+          <div class="flex flex-col gap-4">
+            <!-- Minimalist Geometric Placeholder Illustration -->
+            <div class="h-44 rounded bg-light-surface-secondary dark:bg-dark-surface-secondary border border-light-border dark:border-dark-border flex items-center justify-center relative overflow-hidden">
+              <div class="grid grid-cols-4 gap-2 w-24 h-24 opacity-40" aria-hidden="true">
+                <div class="rounded-sm bg-light-primary dark:bg-dark-primary"></div>
+                <div class="rounded-sm bg-light-surface dark:bg-dark-surface"></div>
+                <div class="rounded-sm bg-light-primary dark:bg-dark-primary"></div>
+                <div class="rounded-sm bg-light-surface dark:bg-dark-surface"></div>
+                <div class="rounded-sm bg-light-surface dark:bg-dark-surface"></div>
+                <div class="rounded-sm bg-light-primary dark:bg-dark-primary"></div>
+                <div class="rounded-sm bg-light-surface dark:bg-dark-surface"></div>
+                <div class="rounded-sm bg-light-primary dark:bg-dark-primary"></div>
+              </div>
+              <span class="font-mono text-mono-sm text-light-on-surface-secondary dark:text-dark-on-surface-secondary absolute bottom-3 right-3">A1 · PROJECT 01</span>
+            </div>
+
+            <header class="flex flex-col gap-2">
+              <div class="flex items-center justify-between gap-2">
+                <span data-design-text-token="mono-sm" class="px-3 py-1 rounded-full bg-light-surface-secondary dark:bg-dark-surface-secondary font-mono text-mono-sm text-light-primary dark:text-dark-primary">[Category]</span>
+              </div>
+              <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface">RL-Maze-Navigation</h2>
+            </header>
+
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-secondary dark:text-dark-on-surface-secondary">
+              an agent that learns to find its way through a maze with reinforcement learning.
+            </p>
+
+            <p class="font-mono text-mono-sm text-light-on-surface-secondary dark:text-dark-on-surface-secondary">
+              Python
+            </p>
+
+            <!-- Dedicated Teammate Feedback Section -->
+            <div class="p-4 rounded bg-light-surface-secondary dark:bg-dark-surface-secondary border border-light-border dark:border-dark-border flex flex-col gap-1">
+              <p data-design-text-token="label-sm" class="font-mono text-label-sm text-light-on-surface dark:text-dark-on-surface">What my teammate says:</p>
+              <blockquote data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-secondary dark:text-dark-on-surface-secondary">
+                &#34;[Teammate testimonial — add genuine feedback here.]&#34;
+              </blockquote>
+              <p class="font-mono text-mono-sm text-light-on-surface-secondary dark:text-dark-on-surface-secondary">— [Teammate name]</p>
+            </div>
+          </div>
+
+          <footer class="flex flex-wrap items-center gap-6 pt-3 border-t border-light-border dark:border-dark-border">
+            <a href="#github-placeholder" class="inline-flex items-center gap-1.5 font-label text-label-lg text-light-primary dark:text-dark-primary hover:underline">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">code</span>
+              <span data-design-text-token="label-lg">https://github.com/brane100/RL-Maze-Navigation</span>
+            </a>
+            <a href="#demo-placeholder" class="inline-flex items-center gap-1.5 font-label text-label-lg text-light-on-surface-secondary dark:text-dark-on-surface-secondary hover:text-light-primary dark:hover:text-dark-primary">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">open_in_new</span>
+              <span data-design-text-token="label-lg">[Live demo URL]</span>
+            </a>
+          </footer>
+        </article>
+
+        <!-- Project Card 2 -->
+        <!-- COMPONENT: card-action -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="p-6 rounded-md bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border hover:border-light-primary dark:hover:border-dark-primary transition-colors duration-state-change flex flex-col justify-between gap-5 h-full">
+          <div class="flex flex-col gap-4">
+            <div class="h-44 rounded bg-light-surface-secondary dark:bg-dark-surface-secondary border border-light-border dark:border-dark-border flex items-center justify-center relative overflow-hidden">
+              <div class="w-20 h-20 rounded-full border-2 border-light-primary/40 dark:border-dark-primary/40 flex items-center justify-center" aria-hidden="true">
+                <div class="w-8 h-8 rounded-sm bg-light-accent/60 dark:bg-dark-accent/60"></div>
+              </div>
+              <span class="font-mono text-mono-sm text-light-on-surface-secondary dark:text-dark-on-surface-secondary absolute bottom-3 right-3">B2 · PROJECT 02</span>
+            </div>
+
+            <header class="flex flex-col gap-2">
+              <div class="flex items-center justify-between gap-2">
+                <span data-design-text-token="mono-sm" class="px-3 py-1 rounded-full bg-light-surface-secondary dark:bg-dark-surface-secondary font-mono text-mono-sm text-light-primary dark:text-dark-primary">[Category]</span>
+              </div>
+              <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface">Macedonian-Folklore-App</h2>
+            </header>
+
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-secondary dark:text-dark-on-surface-secondary">
+              a web app that introduces you to Macedonian dances.
+            </p>
+
+            <p class="font-mono text-mono-sm text-light-on-surface-secondary dark:text-dark-on-surface-secondary">
+              JavaScript
+              HTML
+              CSS
+            </p>
+
+            <!-- Dedicated Teammate Feedback Section -->
+            <div class="p-4 rounded bg-light-surface-secondary dark:bg-dark-surface-secondary border border-light-border dark:border-dark-border flex flex-col gap-1">
+              <p data-design-text-token="label-sm" class="font-mono text-label-sm text-light-on-surface dark:text-dark-on-surface">What my teammate says:</p>
+              <blockquote data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-secondary dark:text-dark-on-surface-secondary">
+                &#34;[Teammate testimonial — add genuine feedback here.]&#34;
+              </blockquote>
+              <p class="font-mono text-mono-sm text-light-on-surface-secondary dark:text-dark-on-surface-secondary">— [Teammate name]</p>
+            </div>
+          </div>
+
+          <footer class="flex flex-wrap items-center gap-6 pt-3 border-t border-light-border dark:border-dark-border">
+            <a href="#github-placeholder" class="inline-flex items-center gap-1.5 font-label text-label-lg text-light-primary dark:text-dark-primary hover:underline">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">code</span>
+              <span data-design-text-token="label-lg">[GitHub repository URL]</span>
+            </a>
+            <a href="#demo-placeholder" class="inline-flex items-center gap-1.5 font-label text-label-lg text-light-on-surface-secondary dark:text-dark-on-surface-secondary hover:text-light-primary dark:hover:text-dark-primary">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">open_in_new</span>
+              <span data-design-text-token="label-lg">[Live demo URL]</span>
+            </a>
+          </footer>
+        </article>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- Shared Footer -->
+  <footer class="border-t border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface">
+    <div class="max-w-[1200px] mx-auto px-6 py-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div class="flex flex-col gap-1">
+        <span class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface">Branko Petrevski</span>
+        <p class="font-body text-body-sm text-light-on-surface-secondary dark:text-dark-on-surface-secondary">Curiosity is always the next move.</p>
+      </div>
+
+      <nav aria-label="Footer" class="flex flex-wrap items-center gap-6">
+        <a href="index.html" class="font-body text-body-sm text-light-on-surface-secondary dark:text-dark-on-surface-secondary hover:text-light-primary dark:hover:text-dark-primary">Home</a>
+        <a href="projects.html" class="font-body text-body-sm text-light-on-surface-secondary dark:text-dark-on-surface-secondary hover:text-light-primary dark:hover:text-dark-primary">Projects</a>
+        <a href="about.html" class="font-body text-body-sm text-light-on-surface-secondary dark:text-dark-on-surface-secondary hover:text-light-primary dark:hover:text-dark-primary">About</a>
+        <a href="https://github.com/brane100" target="_blank" rel="noopener noreferrer" class="font-mono text-mono-sm text-light-on-surface-secondary dark:text-dark-on-surface-secondary hover:text-light-primary dark:hover:text-dark-primary">GitHub</a>
+        <a href="https://www.linkedin.com/in/branko-petrevski" target="_blank" rel="noopener noreferrer" class="font-mono text-mono-sm text-light-on-surface-secondary dark:text-dark-on-surface-secondary hover:text-light-primary dark:hover:text-dark-primary">LinkedIn</a>
+      </nav>
+
+      <p class="font-mono text-mono-sm text-light-on-surface-secondary dark:text-dark-on-surface-secondary">
+        © 2026 Branko Petrevski
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var themeBtn = document.getElementById('theme-toggle');
+      var themeIcon = document.getElementById('theme-icon');
+      var menuBtn = document.getElementById('mobile-menu-btn');
+      var mobileNav = document.getElementById('mobile-nav');
+
+      function syncIcon() {
+        if (!themeIcon) return;
+        var isDark = document.documentElement.classList.contains('dark');
+        themeIcon.textContent = isDark ? 'light_mode' : 'dark_mode';
+      }
+      syncIcon();
+
+      if (themeBtn) {
+        themeBtn.addEventListener('click', function () {
+          var isDark = document.documentElement.classList.toggle('dark');
+          try {
+            localStorage.setItem('theme', isDark ? 'dark' : 'light');
+          } catch (e) {}
+          syncIcon();
+        });
+      }
+
+      if (menuBtn && mobileNav) {
+        menuBtn.addEventListener('click', function () {
+          var expanded = menuBtn.getAttribute('aria-expanded') === 'true';
+          menuBtn.setAttribute('aria-expanded', String(!expanded));
+          mobileNav.hidden = expanded;
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
